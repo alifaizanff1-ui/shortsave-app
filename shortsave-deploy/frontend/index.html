@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Shortsave — save videos simply</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/config.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <a class="brand" href="/" aria-label="Shortsave home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m-4-4 4 4 4-4M5 17v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>shortsave<span class="brand-dot">.</span></span></a>
+      <span class="header-note"><span class="dot"></span> SIMPLE VIDEO DOWNLOADER</span>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <div class="eyebrow"><span class="sparkle">✳</span> MADE FOR THE MOMENTS YOU LIKE</div>
+        <h1 id="title">See it. Love it.<br><span>Save it.</span></h1>
+        <p class="intro">Keep your favorite YouTube Shorts close. Just paste the link below and let us do the rest.</p>
+        <form class="download-card" id="form">
+          <label for="url">YouTube video link</label>
+          <div class="input-row">
+            <div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 13.5 4-4m-6.7 6.7-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m6.4-.4 1-1a3.5 3.5 0 0 1 5 5l-4 4a3.5 3.5 0 0 1-5 0" transform="translate(0 0) scale(.95)" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="url" type="url" name="url" placeholder="Paste your link here..." autocomplete="url" required></div>
+            <button id="submit" type="submit"><span class="button-label">Download video</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m-4-4 4 4 4-4M5 18v1a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <div class="card-bottom"><p>Works with Shorts and regular YouTube links</p><span class="format">UP TO 200 MB</span></div>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="disclaimer">Please download only videos you own or have permission to save.</p>
+      </section>
+      <section class="how" aria-labelledby="how-title">
+        <div class="section-top"><div><p class="section-kicker">IT'S THAT EASY</p><h2 id="how-title">Three steps, and it's yours.</h2></div><p class="section-aside">No complicated steps. Just the video you came for.</p></div>
+        <div class="steps">
+          <article class="step"><span class="number">01</span><div class="step-icon" aria-hidden="true">↗</div><h3>Find your video</h3><p>Open the Short you want to save on YouTube.</p></article>
+          <article class="step"><span class="number">02</span><div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" width="24" height="24"><rect x="8" y="8" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.8"/></svg></div><h3>Copy the link</h3><p>Tap share, copy the link, and paste it above.</p></article>
+          <article class="step"><span class="number">03</span><div class="step-icon" aria-hidden="true">↓</div><h3>Save & enjoy</h3><p>Hit download and save the video to your device.</p></article>
+        </div>
+      </section>
+    </main>
+    <footer><span>© Shortsave</span><span>Made for your favorite moments <span class="heart">♥</span></span></footer>
+  </div>
+</body>
+</html>
