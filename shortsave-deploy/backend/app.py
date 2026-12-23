@@ -103,12 +103,26 @@ class Handler(BaseHTTPRequestHandler):
             return self.respond(503, 'Too many downloads are running. Please try again shortly.')
         try:
             with tempfile.TemporaryDirectory(prefix='shortsave-') as temp:
-                cmd = [sys.executable, '-m', 'yt_dlp', '--no-playlist', '--no-progress', '--no-warnings', '--max-filesize', '200M', '--socket-timeout', '20', '--retries', '2', '-f', 'best[ext=mp4][vcodec!=none][acodec!=none]/best[vcodec!=none][acodec!=none]', '--restrict-filenames', '-o', str(Path(temp) / '%(title).100B-%(id)s.%(ext)s'), '--print', 'after_move:filepath', '--', url]
+                cmd = [sys.executable, '-m', 'yt_dlp', '--no-playlist', '--no-progress', '--no-warnings', '--max-filesize', '200M', '--socket-timeout', '20', '--retries', '2', '-f', 'bestvideo[protocol^=m3u8][vcodec^=avc1][height<=720]+bestaudio[protocol^=m3u8]/bestvideo[ext=mp4][height<=720]+bestaudio[ext=m4a]/best[height<=720]/best', '--merge-output-format', 'mp4', '--restrict-filenames', '-o', str(Path(temp) / '%(title).100B-%(id)s.%(ext)s'), '--print', 'after_move:filepath', '--', url]
                 try:
                     result = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
                 except subprocess.TimeoutExpired:
                     return self.respond(504, 'The download took too long. Please try again.')
                 if result.returncode:
+                    error = result.stderr.lower()
+                    if 'requested format is not available' in error:
+                        reason = 'format unavailable'
+                    elif 'sign in to confirm' in error:
+                        reason = 'YouTube sign-in or bot check'
+                    elif 'http error 403' in error:
+                        reason = 'YouTube HTTP 403'
+                    elif 'ffmpeg' in error:
+                        reason = 'ffmpeg error'
+                    elif 'video unavailable' in error:
+                        reason = 'video unavailable'
+                    else:
+                        reason = 'downloader error'
+                    print(f'Download failed: {reason}', flush=True)
                     if 'No module named yt_dlp' in result.stderr:
                         return self.respond(500, 'yt-dlp is not installed. Run: pip install -r requirements.txt')
                     return self.respond(422, 'Could not download this video. It may be private, unavailable, too large, or blocked by YouTube. Please try another link or update yt-dlp.')
